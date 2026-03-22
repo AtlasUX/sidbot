@@ -77,12 +77,16 @@ export default function Home() {
     <main className="min-h-screen bg-stone-950 text-stone-100 flex flex-col items-center p-4">
       <div className="w-full max-w-2xl flex flex-col h-screen max-h-screen">
         <div className="text-center py-8 shrink-0">
-          <div className="text-6xl mb-3">🪷</div>
+          <img
+            src="https://media.licdn.com/dms/image/v2/D5603AQHzYBl_f1OgCA/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1700244669140?e=1775692800&v=beta&t=Nvuk-j3dzketh0Po9oVoZXouUVA8dfph4Y7oI4g0WVs"
+            alt="Sid"
+            className="w-20 h-20 rounded-full mx-auto mb-3 object-cover"
+          />
           <h1 className="text-3xl font-bold tracking-tight text-amber-400">
             SidBot
           </h1>
           <p className="text-stone-400 text-sm mt-1">
-            Ancient AI wisdom for the modern seeker
+            Ancient wisdom for the modern seeker
           </p>
         </div>
 
@@ -90,18 +94,22 @@ export default function Home() {
           {messages.map((msg, i) => (
             <div
               key={i}
-              className={`flex ${msg.role === "user" ? "justify-end" : "justify-start"}`}
+              className={`flex items-end gap-2 ${msg.role === "user" ? "justify-end" : "justify-start"}`}
             >
+              {msg.role === "bot" && (
+                <img
+                  src="https://media.licdn.com/dms/image/v2/D5603AQHzYBl_f1OgCA/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1700244669140?e=1775692800&v=beta&t=Nvuk-j3dzketh0Po9oVoZXouUVA8dfph4Y7oI4g0WVs"
+                  alt="Sid"
+                  className="w-8 h-8 rounded-full object-cover shrink-0"
+                />
+              )}
               <div
-                className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-relaxed ${
+                className={`max-w-[80%] rounded-2xl px-4 py-3 text-sm leading-relaxed ${
                   msg.role === "user"
                     ? "bg-amber-600 text-white rounded-br-sm"
                     : "bg-stone-800 text-stone-100 rounded-bl-sm border border-stone-700"
                 }`}
               >
-                {msg.role === "bot" && (
-                  <span className="text-amber-400 mr-2">🧘</span>
-                )}
                 {msg.content || (
                   <span className="animate-pulse text-stone-500">
                     contemplating...
