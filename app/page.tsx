@@ -74,23 +74,23 @@ export default function Home() {
   }
 
   return (
-    <main className="min-h-screen bg-stone-950 text-stone-100 flex flex-col items-center p-4">
-      <div className="w-full max-w-2xl flex flex-col h-screen max-h-screen">
-        <div className="text-center py-8 shrink-0">
+    <main className="bg-stone-950 text-stone-100 flex flex-col items-center" style={{ height: "100dvh" }}>
+      <div className="w-full max-w-2xl flex flex-col h-full px-4">
+        <div className="text-center py-5 shrink-0">
           <img
             src="https://media.licdn.com/dms/image/v2/D5603AQHzYBl_f1OgCA/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1700244669140?e=1775692800&v=beta&t=Nvuk-j3dzketh0Po9oVoZXouUVA8dfph4Y7oI4g0WVs"
             alt="Sid"
-            className="w-20 h-20 rounded-full mx-auto mb-3 object-cover"
+            className="w-16 h-16 rounded-full mx-auto mb-2 object-cover"
           />
-          <h1 className="text-3xl font-bold tracking-tight text-amber-400">
+          <h1 className="text-2xl font-bold tracking-tight text-amber-400">
             SidBot
           </h1>
-          <p className="text-stone-400 text-sm mt-1">
+          <p className="text-stone-400 text-xs mt-1">
             Ancient wisdom for the modern seeker
           </p>
         </div>
 
-        <div className="flex-1 overflow-y-auto space-y-4 pb-4 px-1">
+        <div className="flex-1 overflow-y-auto space-y-4 pb-2">
           {messages.map((msg, i) => (
             <div
               key={i}
@@ -121,23 +121,25 @@ export default function Home() {
           <div ref={bottomRef} />
         </div>
 
-        <form onSubmit={sendMessage} className="shrink-0 py-4 flex gap-2">
-          <input
-            type="text"
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            placeholder="Ask anything..."
-            disabled={isLoading}
-            className="flex-1 bg-stone-800 border border-stone-700 rounded-xl px-4 py-3 text-sm text-stone-100 placeholder-stone-500 focus:outline-none focus:border-amber-500 disabled:opacity-50"
-          />
-          <button
-            type="submit"
-            disabled={isLoading || !input.trim()}
-            className="bg-amber-500 hover:bg-amber-400 disabled:opacity-40 disabled:cursor-not-allowed text-stone-950 font-semibold px-5 py-3 rounded-xl text-sm transition-colors"
-          >
-            Ask
-          </button>
-        </form>
+        <div className="shrink-0 py-3">
+          <form onSubmit={sendMessage} className="flex gap-2">
+            <input
+              type="text"
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              placeholder="Ask anything..."
+              disabled={isLoading}
+              className="flex-1 min-w-0 bg-stone-800 border border-stone-700 rounded-xl px-4 py-3 text-sm text-stone-100 placeholder-stone-500 focus:outline-none focus:border-amber-500 disabled:opacity-50"
+            />
+            <button
+              type="submit"
+              disabled={isLoading || !input.trim()}
+              className="shrink-0 bg-amber-500 hover:bg-amber-400 disabled:opacity-40 disabled:cursor-not-allowed text-stone-950 font-semibold px-5 py-3 rounded-xl text-sm transition-colors"
+            >
+              Ask
+            </button>
+          </form>
+        </div>
       </div>
     </main>
   );
